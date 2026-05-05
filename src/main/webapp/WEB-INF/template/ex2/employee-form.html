@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<body>
+<main layout:fragment="content">
+    <section class="page-shell">
+        <h1>Thêm nhân viên</h1>
+
+        <form th:action="@{/hr/add-employee}" method="post" th:object="${employee}">
+            <div>
+                <label>Tuổi nhân viên:</label>
+                <input type="number" th:field="*{age}" />
+
+                <!-- Hiển thị thông báo lỗi màu đỏ nếu có -->
+                <p th:if="${#fields.hasErrors('age')}"
+                   th:errors="*{age}"
+                   style="color: red;"></p>
+            </div>
+
+            <button type="submit">Lưu nhân viên</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
